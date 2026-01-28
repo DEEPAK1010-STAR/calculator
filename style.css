@@ -1,0 +1,326 @@
+:root {
+    /* --- DARK MODE (Oxygen Neon) --- */
+    --bg-body: #090909;
+    --bg-phone: #000000;
+    
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.5);
+    --text-red: #ff3b5c;
+    --text-cyan: #00f2ea;
+    
+    /* Button Backgrounds */
+    --btn-num-bg: rgba(30, 30, 30, 0.3);
+    --btn-op-bg: rgba(40, 20, 20, 0.4);
+    --btn-act-bg: rgba(20, 40, 40, 0.4);
+    
+    /* Glass Borders */
+    --glass-border: 1px solid rgba(255, 255, 255, 0.15);
+    
+    /* Shadows */
+    --glass-shadow: 
+        inset 0 4px 6px rgba(255, 255, 255, 0.1), 
+        inset 0 -4px 6px rgba(0, 0, 0, 0.8),
+        0 5px 15px rgba(0,0,0,0.5);
+    
+    --phone-shadow: 
+        inset 0 0 10px rgba(255,255,255,0.1),
+        0 0 0 3px #222, 
+        0 30px 60px rgba(0,0,0,0.8);
+
+    /* Glow Colors for Hover (Softer transparency) */
+    --hover-white-glow: rgba(255, 255, 255, 0.35); 
+    --hover-red-glow: rgba(255, 59, 92, 0.45);
+    --hover-cyan-glow: rgba(0, 242, 234, 0.45);
+    
+    /* Yellow remains constant */
+    --yellow-surface: #ffcc00; 
+    --yellow-glow: rgba(255, 204, 0, 0.6);
+    --yellow-active: rgba(255, 204, 0, 0.9);
+}
+
+/* --- LIGHT MODE (Ceramic White) --- */
+body.light-mode {
+    --bg-body: #e0e5ec;
+    --bg-phone: #f4f7f6;
+    
+    --text-primary: #333333;
+    --text-secondary: rgba(0, 0, 0, 0.5);
+    --text-red: #d90429;
+    --text-cyan: #0096c7;
+    
+    /* Button Backgrounds (Lighter) */
+    --btn-num-bg: rgba(255, 255, 255, 0.6);
+    --btn-op-bg: rgba(255, 200, 200, 0.4);
+    --btn-act-bg: rgba(200, 240, 240, 0.4);
+
+    --glass-border: 1px solid rgba(255, 255, 255, 0.8);
+
+    --glass-shadow: 
+        inset 0 2px 5px rgba(255, 255, 255, 1), 
+        inset 0 -2px 5px rgba(0, 0, 0, 0.1),
+        0 5px 10px rgba(163, 177, 198, 0.4);
+        
+    --phone-shadow: 
+        inset 0 0 20px rgba(255,255,255,1),
+        0 0 0 3px #ddd, 
+        0 30px 60px rgba(163, 177, 198, 0.6);
+
+    /* Light mode "glow" is a soft dark shadow */
+    --hover-white-glow: rgba(0, 0, 0, 0.15); 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+body {
+    background-color: var(--bg-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.phone-container {
+    width: 360px;
+    height: 720px;
+    background-color: var(--bg-phone);
+    border-radius: 40px;
+    box-shadow: var(--phone-shadow);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- CAMERA NOTCH --- */
+.notch-container {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.camera-lens {
+    width: 24px;
+    height: 24px;
+    background-color: #000;
+    border-radius: 50%;
+    border: 2px solid #222;
+    position: relative;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    transition: transform 0.2s;
+}
+
+.camera-lens::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.notch-container:active .camera-lens {
+    transform: scale(0.9);
+    border-color: var(--text-cyan);
+}
+
+.calculator {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Display Styling */
+.display-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.current-operand {
+    color: var(--text-primary);
+    font-size: 4rem;
+    font-weight: 300;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+/* --- BUTTONS --- */
+.btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    
+    transition: 
+        box-shadow 0.3s ease, 
+        transform 0.2s ease, 
+        border-color 0.3s,
+        background-color 0.3s,
+        color 0.3s;
+}
+
+.btn.number {
+    color: var(--text-primary);
+    background-color: var(--btn-num-bg);
+}
+
+.btn.operator {
+    color: var(--text-red);
+    background-color: var(--btn-op-bg);
+    border-color: rgba(255, 59, 92, 0.3);
+    font-size: 2.2rem;
+}
+
+.btn.action {
+    color: var(--text-cyan);
+    background-color: var(--btn-act-bg);
+    border-color: rgba(0, 242, 234, 0.3);
+}
+
+.btn.equal-btn {
+    color: #000; 
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffbf66 0%, #ff9500 100%);
+    border: none;
+    box-shadow: 
+        inset 0 4px 6px rgba(255, 255, 255, 0.8), 
+        inset 0 -4px 6px rgba(204, 133, 0, 0.5),  
+        0 10px 20px rgba(255, 204, 0, 0.2);       
+}
+
+/* --- HOVER EFFECTS (SMOOTH BLURRY LIGHT) --- */
+/* Note: border-color change has been removed to avoid the "hard ring" */
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn.number:hover {
+    /* Large blur radius (30px) creates the smooth light effect */
+    box-shadow: 
+        0 0 30px 5px var(--hover-white-glow), 
+        inset 0 0 15px rgba(255,255,255,0.1); 
+}
+
+.btn.operator:hover {
+    box-shadow: 
+        0 0 30px 5px var(--hover-red-glow),
+        inset 0 0 15px rgba(255, 59, 92, 0.1);
+}
+
+.btn.action:hover {
+    box-shadow: 
+        0 0 30px 5px var(--hover-cyan-glow),
+        inset 0 0 15px rgba(0, 242, 234, 0.1);
+}
+
+.btn.equal-btn:hover {
+    box-shadow: 
+        inset 0 4px 10px rgba(255, 255, 255, 0.9),
+        0 0 35px 8px var(--yellow-glow);
+}
+
+/* --- ACTIVE (CLICK) EFFECTS --- */
+.btn:active {
+    transform: scale(0.95) translateY(0);
+}
+
+.btn.number:active {
+    background-color: var(--text-primary); 
+    color: var(--bg-phone); 
+    box-shadow: 
+        0 0 15px 5px var(--text-primary),
+        0 0 40px 10px var(--hover-white-glow);
+    border-color: transparent;
+}
+
+.btn.operator:active {
+    background-color: var(--text-red);
+    color: white;
+    box-shadow: 
+        0 0 15px 5px var(--text-red),
+        0 0 50px 10px var(--text-red);
+    border-color: var(--text-red);
+}
+
+.btn.action:active {
+    background-color: var(--text-cyan);
+    color: white;
+    box-shadow: 
+        0 0 15px 5px var(--text-cyan),
+        0 0 50px 10px var(--text-cyan);
+    border-color: var(--text-cyan);
+}
+
+.btn.equal-btn:active {
+    background: #ffcc00;
+    box-shadow: 
+        inset 0 0 20px rgba(255,255,255,1), 
+        0 0 20px 5px #ffca4d,               
+        0 0 20px 10px var(--yellow-active); 
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .phone-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .btn {
+        width: 20vw;
+        height: 20vw;
+        max-width: 80px;
+        max-height: 80px;
+    }
+}
